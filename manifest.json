@@ -1,0 +1,15 @@
+{
+  "name": "آشپزخونه",
+  "short_name": "آشپزخونه",
+  "description": "همراه خوشمزه‌ی هر وعده",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f4",
+  "theme_color": "#0ca647",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}

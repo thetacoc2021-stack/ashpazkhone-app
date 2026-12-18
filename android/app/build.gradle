@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+def webRoot = file("$rootDir/..")
+
+android {
+    namespace 'com.example.ashpazkhone'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.example.ashpazkhone'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+}
+
+tasks.register('syncWebAssets', Copy) {
+    from webRoot
+    include 'index.html', 'styles.css', 'app.js', 'manifest.json', 'sw.js', 'icon.svg'
+    into "$projectDir/src/main/assets"
+}
+
+tasks.named('preBuild').configure { dependsOn tasks.named('syncWebAssets') }
