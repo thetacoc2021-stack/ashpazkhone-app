@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آشپزخونه | همراه خوشمزه‌ی هر وعده</title>
+  <meta name="theme-color" content="#0ca647" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn ghost" aria-label="اعلان‌ها">♧</button>
+      <div class="brand"><span class="brand-mark">♨</span><span>آشپزخونه</span></div>
+      <button class="icon-btn ghost" id="menuBtn" aria-label="منو">☰</button>
+    </header>
+
+    <section class="page active" id="homePage">
+      <div class="page-heading"><div><span class="eyebrow">پیشنهاد مخصوص امروز</span><h1>سلام، امروز چی بپزیم؟</h1></div><span class="date-pill">سه‌شنبه، ۲۹ آذر</span></div>
+      <article class="hero-card">
+        <div class="hero-copy"><span class="badge">★ پیشنهاد امروز</span><h2>لازانیا</h2><p class="muted">یک غذای گرم و دلچسب برای دورهمی امشب</p><p class="ingredients"><strong>مواد لازم:</strong> ورقه لازانیا، گوشت چرخ‌کرده، پیاز، گوجه فرنگی، پنیر</p><button class="primary small" data-view="cook">مشاهده دستور <span>←</span></button></div>
+        <div class="food-photo lasagna" role="img" aria-label="لازانیا"><span>🍝</span></div>
+      </article>
+      <div class="dots"><i class="selected"></i><i></i><i></i><i></i></div>
+      <div class="section-title"><h3>دسته‌بندی غذاها</h3><span>▦</span></div>
+      <div class="meal-grid"><button class="meal-card breakfast"><b>☕</b><span>صبحانه</span></button><button class="meal-card lunch"><b>♨</b><span>ناهار</span></button><button class="meal-card dinner"><b>🍲</b><span>شام</span></button><button class="meal-card quick"><b>ϟ</b><span>غذای سریع</span></button></div>
+      <button class="fridge-banner" data-view="cook"><span class="fridge-icon">▣</span><span><b>با مواد داخل یخچالم<br>چی بپزم؟</b><small>پیشنهادهای مخصوص شما</small></span><strong>←</strong></button>
+    </section>
+
+    <section class="page" id="cookPage">
+      <div class="page-heading compact"><div><span class="eyebrow">پیشنهاد هوشمند</span><h1>چی بپزم؟</h1></div><span class="bulb">💡</span></div>
+      <div class="panel"><h3>موادی که در دسترس دارید را انتخاب کنید:</h3><div class="chips" id="ingredientChips"></div><button class="primary full" id="recommendBtn">⌕ &nbsp; پیشنهاد غذا <span class="count">(۱۲ مورد)</span></button></div>
+      <div class="section-title results-title"><h3>پیشنهادهای مناسب با مواد شما</h3><span>✦</span></div><div class="result-list" id="resultList"></div>
+    </section>
+
+    <section class="page" id="listPage">
+      <div class="page-heading compact"><div><span class="eyebrow">غذاهای ذخیره‌شده</span><h1>لیست غذاهای من</h1></div><button class="primary add-btn" id="addBtn">+ ایجاد</button></div>
+      <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="جستجو در غذاها..." /></div><div class="saved-list" id="savedList"></div>
+    </section>
+
+    <section class="page" id="settingsPage">
+      <div class="page-heading compact"><div><span class="eyebrow">شخصی‌سازی</span><h1>تنظیمات</h1></div><span class="settings-icon">⚙</span></div>
+      <div class="setting-panel"><div class="setting-title"><span>حالت نمایش</span><b>☾</b></div><div class="segmented" id="modeOptions"><button data-mode="light">☀️<small>روز</small></button><button data-mode="dark">☾<small>شب</small></button><button class="chosen" data-mode="system">▣<small>سیستم</small></button></div></div>
+      <div class="setting-panel"><div class="setting-title"><span>تم برنامه</span><b>●</b></div><div class="colors" id="colorOptions"><button class="color green chosen" data-color="green"></button><button class="color blue" data-color="blue"></button><button class="color red" data-color="red"></button><button class="color yellow" data-color="yellow"></button></div></div>
+      <div class="setting-links"><button>اعلان‌ها <span>♧　›</span></button><button>زبان برنامه <span>🌐　›</span></button><button>درباره آشپزخونه <span>ⓘ　›</span></button></div>
+    </section>
+
+    <nav class="tabbar" aria-label="ناوبری اصلی"><button class="tab active" data-view="home"><span>⌂</span><small>صفحه اصلی</small></button><button class="tab" data-view="cook"><span>♨</span><small>چی بپزم</small></button><button class="tab" data-view="list"><span>☷</span><small>لیست</small></button><button class="tab" data-view="settings"><span>⚙</span><small>تنظیمات</small></button></nav>
+  </main>
+  <div class="toast" id="toast">غذا به لیست شما اضافه شد ✓</div>
+  <script src="app.js"></script>
+  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js');}</script>
+</body>
+</html>
+
